@@ -1,5 +1,7 @@
 package com.example.hibernate.practice1.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,5 +23,6 @@ public class Library {
     private String location;
 
     @OneToMany(mappedBy = "library", cascade = CascadeType.REMOVE)
+    @JsonManagedReference
     private List<Book> book;
 }

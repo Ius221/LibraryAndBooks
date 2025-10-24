@@ -6,6 +6,8 @@ import java.util.List;
 
 public interface LibraryService {
     public Library getSingleLibrary(String libraryName);
-    public  String openNewLibrary(Library library);
+
+    public String openNewLibrary(Library library);
+
     public List<String> getAllLibrariesName();
 }
