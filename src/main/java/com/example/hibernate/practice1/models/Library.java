@@ -1,4 +1,4 @@
-package com.example.hibernate.practice1.model;
+package com.example.hibernate.practice1.models;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -20,6 +20,6 @@ public class Library {
     private String name;
     private String location;
 
-    @OneToMany
+    @OneToMany(mappedBy = "library", cascade = CascadeType.REMOVE)
     private List<Book> book;
 }
