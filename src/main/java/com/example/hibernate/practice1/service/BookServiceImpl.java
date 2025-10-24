@@ -45,4 +45,27 @@ public class BookServiceImpl implements BookService {
         }
         return "Success";
     }
+
+    @Override
+    public String deleteBook(String id) {
+        try {
+            bookRepository.deleteById(Long.parseLong(id));
+        } catch (Exception e) {
+            return "Failed";
+        }
+        return "Success";
+    }
+
+    @Override
+    public String modifyBookPrice(String id, Book book) {
+        try {
+            Book fetchedBook = bookRepository.findById(Long.parseLong(id)).orElseThrow();
+
+            fetchedBook.setPrice(book.getPrice());
+            bookRepository.save(fetchedBook);
+        } catch (Exception e) {
+            return "Failed";
+        }
+        return "Success";
+    }
 }

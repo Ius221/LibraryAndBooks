@@ -38,5 +38,16 @@ public class BookController {
         return new ResponseEntity<>(status, HttpStatus.CREATED);
     }
 
+    @DeleteMapping("/api/public/book/{id}")
+    public ResponseEntity<String> deleteBook(@PathVariable String id) {
+        String status = bookService.deleteBook(id);
+        return new ResponseEntity<>(status, HttpStatus.OK);
+    }
+
+    @PutMapping("api/public/book/{id}")
+    public ResponseEntity<String> modifyPrice(@PathVariable String id, @RequestBody Book book) {
+        String status = bookService.modifyBookPrice(id, book);
+        return new ResponseEntity<>(status, HttpStatus.OK);
+    }
 
 }

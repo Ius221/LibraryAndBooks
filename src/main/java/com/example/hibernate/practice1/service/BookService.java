@@ -7,6 +7,12 @@ import java.util.List;
 
 public interface BookService {
     public String recordOneBookCreateLibrary(Book book);
+
     public List<Book> fetchAllBooks();
-    public String recordBookInExistingLibrary(String id,Book book);
+
+    public String recordBookInExistingLibrary(String id, Book book);
+
+    public String deleteBook(String id);
+
+    public String modifyBookPrice(String id, Book book);
 }

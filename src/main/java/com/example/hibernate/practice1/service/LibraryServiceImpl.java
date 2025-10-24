@@ -23,6 +23,16 @@ public class LibraryServiceImpl implements LibraryService {
     }
 
     @Override
+    public String deleteLibrary(String id) {
+        try {
+            libraryRepository.deleteById(Long.parseLong(id));
+        } catch (Exception e) {
+            return "Failed";
+        }
+        return "success";
+    }
+
+    @Override
     public Library getSingleLibrary(String id) {
         return libraryRepository.findById(Long.parseLong(id)).orElse(null);
     }

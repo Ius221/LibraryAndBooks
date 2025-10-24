@@ -10,4 +10,6 @@ public interface LibraryService {
     public String openNewLibrary(Library library);
 
     public List<String> getAllLibrariesName();
+
+    public String deleteLibrary(String id);
 }

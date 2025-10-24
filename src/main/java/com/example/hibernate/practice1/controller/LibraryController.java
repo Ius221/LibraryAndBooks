@@ -34,4 +34,10 @@ public class LibraryController {
         String status = libraryService.openNewLibrary(library);
         return new ResponseEntity<>(status, HttpStatus.CREATED);
     }
+
+    @DeleteMapping("/api/public/library/{id}")
+    public ResponseEntity<String> deleteLibrary(@PathVariable String id) {
+        String status = libraryService.deleteLibrary(id);
+        return new ResponseEntity<>(status, HttpStatus.OK);
+    }
 }
